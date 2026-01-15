@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agriculture Land Planner</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+  <main class="main-container">
+    <div class="content-wrapper">
+      <!-- Header -->
+      <div class="header">
+        <h1>🌱 Agriculture Land Planner</h1>
+        <p>Calculate optimal tree placement, water consumption, and fertilizer needs</p>
+      </div>
+
+      <!-- Main Content -->
+      <div class="grid-container">
+        <!-- Form Section -->
+        <div class="form-section">
+          <div class="card">
+            <h2>Land Details</h2>
+            <form id="landForm">
+              <!-- Land Area -->
+              <div class="form-group">
+                <label for="landArea">Land Area (hectares)</label>
+                <input type="number" id="landArea" step="0.1" min="0" value="1" placeholder="Enter land area">
+                <span class="error-message" id="landAreaError"></span>
+              </div>
+
+              <!-- Tree Type -->
+              <div class="form-group">
+                <label for="treeType">Type of Tree</label>
+                <select id="treeType">
+                  <option value="olive">🫒 Olive</option>
+                  <option value="palm">🌴 Palm</option>
+                  <option value="apple">🍎 Apple</option>
+                  <option value="orange">🍊 Orange</option>
+                </select>
+              </div>
+
+              <!-- Distance Between Trees -->
+              <div class="form-group">
+                <label for="distance">Distance Between Trees (meters)</label>
+                <input type="number" id="distance" step="0.5" min="0" value="5" placeholder="Enter distance">
+                <span class="error-message" id="distanceError"></span>
+              </div>
+
+              <!-- Irrigations Per Month -->
+              <div class="form-group">
+                <label for="irrigations">Irrigations Per Month</label>
+                <input type="number" id="irrigations" min="0" value="4" placeholder="Enter number of irrigations">
+                <span class="error-message" id="irrigationsError"></span>
+              </div>
+
+              <!-- Water Per Tree Per Irrigation -->
+              <div class="form-group">
+                <label for="water">Water Per Tree Per Irrigation (liters)</label>
+                <input type="number" id="water" step="5" min="0" value="50" placeholder="Enter water amount">
+                <span class="error-message" id="waterError"></span>
+              </div>
+
+              <!-- Fertilizer Per Year -->
+              <div class="form-group">
+                <label for="fertilizer">Fertilizer Per Tree Per Year (kg)</label>
+                <input type="number" id="fertilizer" step="0.5" min="0" value="5" placeholder="Enter fertilizer amount">
+                <span class="error-message" id="fertilizerError"></span>
+              </div>
+
+              <!-- Calculate Button -->
+              <button type="button" id="calculateBtn" class="btn-calculate">Calculate Results</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section">
+          <div id="resultsContainer" style="display: none;">
+            <!-- Summary Cards -->
+            <div class="cards-grid">
+              <div class="result-card card-green">
+                <div class="card-header">
+                  <h4>Trees Per Hectare</h4>
+                  <span class="card-icon">🌲</span>
+                </div>
+                <div class="card-value" id="treesPerHectareValue">0</div>
+                <p class="card-unit">trees/ha</p>
+              </div>
+
+              <div class="result-card card-green">
+                <div class="card-header">
+                  <h4>Total Trees</h4>
+                  <span class="card-icon" id="treeTypeIcon">🌳</span>
+                </div>
+                <div class="card-value" id="totalTreesValue">0</div>
+                <p class="card-unit" id="treeTypeUnit">trees</p>
+              </div>
+
+              <div class="result-card card-blue">
+                <div class="card-header">
+                  <h4>Monthly Water Usage</h4>
+                  <span class="card-icon">💧</span>
+                </div>
+                <div class="card-value" id="waterUsageValue">0</div>
+                <p class="card-unit">liters/month</p>
+              </div>
+
+              <div class="result-card card-amber">
+                <div class="card-header">
+                  <h4>Annual Fertilizer Need</h4>
+                  <span class="card-icon">🌾</span>
+                </div>
+                <div class="card-value" id="fertilizerNeedValue">0</div>
+                <p class="card-unit">kg/year</p>
+              </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="card">
+              <h3>Resource Usage Analysis</h3>
+              <div class="charts-grid">
+                <div class="chart-container">
+                  <h4>Resource Comparison</h4>
+                  <canvas id="barChart"></canvas>
+                </div>
+                <div class="chart-container">
+                  <h4>Usage Distribution</h4>
+                  <canvas id="pieChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Details Table -->
+            <div class="card">
+              <h3>Calculation Details</h3>
+              <div class="table-wrapper">
+                <table class="details-table">
+                  <thead>
+                    <tr>
+                      <th>Metric</th>
+                      <th>Value</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Land Area</td>
+                      <td id="tableArea">0 hectares</td>
+                    </tr>
+                    <tr>
+                      <td>Trees Per Hectare</td>
+                      <td id="tableTreesPerHa">0</td>
+                    </tr>
+                    <tr>
+                      <td>Total Trees</td>
+                      <td id="tableTotalTrees">0</td>
+                    </tr>
+                    <tr>
+                      <td>Monthly Water Usage</td>
+                      <td id="tableMonthlyWater">0 L</td>
+                    </tr>
+                    <tr>
+                      <td>Annual Fertilizer Need</td>
+                      <td id="tableAnnualFertilizer">0 kg</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="emptyState" class="card empty-state">
+            <p>Fill in the form and click "Calculate" to see your land planning results</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
